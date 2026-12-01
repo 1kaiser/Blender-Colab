@@ -19,3 +19,15 @@ outputs/05_eevee_probe/
 outputs/sunpath_views/*.png
 outputs/sunpath_views/sunpath_summary.json
 outputs/colab_benchmark_chart.png
+outputs/canal_120m/*.blend
+outputs/canal_120m/*.mp4
+outputs/canal_120m/*.gif
+outputs/canal_120m/*.png
+outputs/canal_120m/smoke_bake.json
+outputs/canal_120m_white/*.glb
+outputs/canal_120m_white/*.mp4
+outputs/canal_120m_white/*.gif
+outputs/canal_120m_white/*.png
+outputs/canal_120m_white/model-viewer.min.js
+outputs/canal_120m_white/cycles_frames/
+outputs/canal_120m_white/modelviewer_frames/

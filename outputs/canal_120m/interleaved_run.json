@@ -1,0 +1,17 @@
+{
+  "mode": "interleaved",
+  "frame_start_baked": 6,
+  "frame_end_baked": 150,
+  "baked_count": 145,
+  "rendered_count": 145,
+  "bake_wall_s": 1654.24,
+  "interleaved_wall_s": 1659.2,
+  "video": {
+    "assembled": true,
+    "frame_count": 145,
+    "mp4_path": "/content/work/canal_120m/canal_flow_animation.mp4",
+    "mp4_bytes": 368546,
+    "gif_path": "/content/work/canal_120m/canal_flow_preview.gif",
+    "gif_bytes": 835955
+  }
+}

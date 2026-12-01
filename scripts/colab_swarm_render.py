@@ -32,19 +32,19 @@ if str(SCRIPTS_DIR) not in sys.path:
 import bake_and_render  # noqa: E402
 
 
-DEFAULT_COLAB_BIN = "/home/kaiser/.miniforge/envs/num_python/bin/colab"
+DEFAULT_COLAB_BIN = shutil.which("colab") or "colab"
 
 
 def resolve_colab_bin(explicit: str = "") -> str:
     if explicit and os.path.isfile(explicit):
         return explicit
-    if os.path.isfile(DEFAULT_COLAB_BIN):
-        return DEFAULT_COLAB_BIN
-    found = shutil.which("colab")
+    found = shutil.which(DEFAULT_COLAB_BIN) or (
+        DEFAULT_COLAB_BIN if os.path.isfile(DEFAULT_COLAB_BIN) else None
+    )
     if found:
         return found
     raise FileNotFoundError(
-        f"Could not find `colab` CLI binary (checked {DEFAULT_COLAB_BIN} and PATH)."
+        "Could not find `colab` CLI binary in PATH (pass --colab-bin /path/to/colab)."
     )
 
 

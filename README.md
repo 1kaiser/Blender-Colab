@@ -3,9 +3,9 @@
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/1kaiser/Blender-Colab/blob/master/BlenderColab.ipynb)
 
 > **GPU-accelerated Blender 5.3.0 rendering and unwatermarked FLIP Fluids v1.8.9 simulation on Google Colab and headless Linux.**
-> Features **Cycles OptiX + `use_persistent_data`**, **overlapping CPU-bake || GPU-render interleaving**, **automated legacy scene/shader sanitization**, **single-process 4-view April Sun Path orthographic rendering**, and **multi-session Colab swarm orchestration**.
+> Features **Cycles OptiX + `use_persistent_data`**, **overlapping CPU-bake || GPU-render interleaving**, **parametric open-channel hydraulic CFD**, **pure `#FFFFFF` white-background `<model-viewer>` animated `.glb` & GIF export**, **automated legacy scene/shader sanitization**, **single-process 4-view April Sun Path orthographic rendering**, and **multi-session Colab swarm orchestration**.
 
-**Jump to:** [Benchmarks](#benchmarks) &middot; [Fluid Preview & Sun Path](#visual-outputs) &middot; [Quick Start](#quick-start) &middot; [CLI Workflows](#cli-workflows) &middot; [Architecture Details](#architecture) &middot; [Notes & License](#notes)
+**Jump to:** [Benchmarks](#benchmarks) &middot; [Fluid Preview & Sun Path](#visual-outputs) &middot; [Curved Canal CFD & Animated GLB](#curved-canal) &middot; [Quick Start](#quick-start) &middot; [CLI Workflows](#cli-workflows) &middot; [Architecture Details](#architecture) &middot; [Release Downloads](#notes) &middot; [References](#references)
 
 ---
 
@@ -80,6 +80,72 @@ Sanitizing legacy `particles.blend` upgrades the bare `Transparent BSDF` `Water`
 | Front | `(2.0846, -50.2045, 1.2610)` | `(90°, 0°, 0°)` | `12.6239` | `12.27 s` |
 | Side | `(53.5995, 1.3103, 1.2610)` | `(90°, 0°, 90°)` | `15.1969` | `12.15 s` |
 | Isometric | `(33.6309, -30.2359, 27.0184)` | `(60°, 0°, 45°)` | `19.6722` | `12.41 s` |
+
+</details>
+
+---
+
+<a id="curved-canal"></a>
+## Parametric 120 m Curved Concrete Canal — FLIP Fluids CFD & `<model-viewer>` Animated GLB
+
+[`scripts/design_curved_canal.py`](scripts/design_curved_canal.py) designs a **120.0 m M15 cement concrete-lined trapezoidal open channel** (`R_c = 20.0 m` central `90°` circular curve across `s = 44.29–75.71 m`, `44.29 m` straight upstream/downstream tangents, longitudinal bed slope `S_0 = 1:2000 = 0.0005` with `0.060 m` total drop, Manning roughness `n = 0.013`, bottom width `B = 3.0 m`, side slopes `1.5H:1V`, normal depth `y_n = 1.80 m`, freeboard `F_b = 0.80 m`, total inner depth `H = 2.60 m`, `0.10 m` concrete lining thickness, `184.49 m³` concrete volume) and builds a watertight manifold FLIP Fluids v1.8.9 simulation scene in Blender 5.3.0 ([`outputs/canal_120m/canal_hydraulic_design.json`](outputs/canal_120m/canal_hydraulic_design.json)).
+
+### Pure `#FFFFFF` White-Background Flow Animations (GLB `<model-viewer>` vs. Cycles OptiX)
+
+<table>
+<tr>
+<th width="50%">Google <code>&lt;model-viewer&gt;</code> Animated <code>.glb</code> (<code>1.36 MiB</code> GIF, 48 frames @ 12 fps)</th>
+<th width="50%">Blender 5.3.0 Cycles OptiX <code>#FFFFFF</code> Render (<code>1.32 MiB</code> GIF, 48 frames @ 12 fps)</th>
+</tr>
+<tr>
+<td><a href="assets/canal_120m/canal_120m_modelviewer_white.gif"><img src="assets/canal_120m/canal_120m_modelviewer_white.gif" alt="Google model-viewer animated GLB white-background GIF of water flowing through 120 m curved trapezoidal concrete canal" width="100%"></a></td>
+<td><a href="assets/canal_120m/canal_120m_cycles_white.gif"><img src="assets/canal_120m/canal_120m_cycles_white.gif" alt="Blender 5.3 Cycles OptiX pure white-background animated GIF of 120 m curved concrete canal FLIP simulation" width="100%"></a></td>
+</tr>
+</table>
+
+<a href="assets/canal_120m/modelviewer_2x2_storyboard_white.png"><img src="assets/canal_120m/modelviewer_2x2_storyboard_white.png" alt="2x2 Google model-viewer white-background progression storyboard showing FLIP fluid surface advance at frames 1, 17, 33, and 48" width="100%"></a>
+
+<table>
+<tr>
+<td width="33.3%"><a href="assets/canal_120m/view_aerial_white.png"><img src="assets/canal_120m/view_aerial_white.png" alt="Cycles OptiX pure white-background aerial view of 120 m curved canal flow" width="100%"></a></td>
+<td width="33.3%"><a href="assets/canal_120m/view_bend_closeup_white.png"><img src="assets/canal_120m/view_bend_closeup_white.png" alt="Cycles OptiX pure white-background close-up at Rc=20m canal bend" width="100%"></a></td>
+<td width="33.3%"><a href="assets/canal_120m/view_top_plan_white.png"><img src="assets/canal_120m/view_top_plan_white.png" alt="Cycles OptiX pure white-background orthographic top plan of 120 m curved canal" width="100%"></a></td>
+</tr>
+</table>
+
+### Analytical Open-Channel Hydraulics vs. FLIP Fluids v1.8.9 CFD Validation
+
+Measured at steady state (`frame = 145`, `t = 72.5 s`, `resolution = 440`, `206,492` fluid surface vertices, [`outputs/canal_120m/canal_cfd_validation.json`](outputs/canal_120m/canal_cfd_validation.json)):
+
+| Hydraulic Metric | Analytical Design (`n = 0.013`, IS 10430 / Manning) | FLIP Fluids v1.8.9 CFD (Steady Frame 145) | Notes |
+|---|---:|---:|---|
+| Mean Velocity `V_n` | `1.812 m/s` (`Q = 18.590 m³/s`) | `1.902 m/s` core mean | Non-silting (`>= 0.60`), non-scouring (`<= 2.00`) |
+| Flow Depth `y_n` | `1.800 m` (`y_c = 1.267 m`) | `1.894 m` reach mean (`p95`) | Subcritical (`Fr = 0.523 < 0.80`) |
+| Bend Superelevation `Δh` (`R_c = 20 m`) | `0.1406 m` (`V²T / (g R_c)`) | `0.1264 m` (`1.947 m` outer vs. `1.821 m` inner) | `0.80 m` freeboard covers rise (`11.38x`) |
+| Concrete Wall Containment | Watertight manifold | `0.0%` wall/bed leakage | All 6 design compliance checks passed |
+
+<details>
+<summary><b>Daylight Renders &amp; 4-Panel CFD Hydraulic Validation Chart (Click to expand)</b></summary>
+
+<a href="assets/canal_120m/canal_hydraulics_validation.png"><img src="assets/canal_120m/canal_hydraulics_validation.png" alt="Four-panel open-channel CFD validation plot comparing wetting front, longitudinal depth profile, bend superelevation, and velocity distribution" width="100%"></a>
+
+<a href="assets/canal_120m/canal_flow_progression.png"><img src="assets/canal_120m/canal_flow_progression.png" alt="2x2 daylight Cycles OptiX flow progression across the 120 m curved concrete canal" width="100%"></a>
+
+<table>
+<tr>
+<td width="50%"><a href="assets/canal_120m/view_bend_closeup.png"><img src="assets/canal_120m/view_bend_closeup.png" alt="Daylight Cycles OptiX close-up at the Rc=20m bend showing foam and freeboard" width="100%"></a></td>
+<td width="50%"><a href="assets/canal_120m/view_top_plan_velocity.png"><img src="assets/canal_120m/view_top_plan_velocity.png" alt="Top orthographic velocity magnitude color map across the 120 m curved canal" width="100%"></a></td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><b>Animated <code>.glb</code> Architecture for <code>&lt;model-viewer&gt;</code> &amp; Pure `#FFFFFF` Rendering Pipeline</b></summary>
+
+- **Topology-Changing Liquid Animation in glTF 2.0**: Standard glTF 2.0 does not encode variable vertex/triangle count caches natively. [`scripts/export_canal_white_and_glb.py`](scripts/export_canal_white_and_glb.py) snapshots 48 non-empty FLIP `fluid_surface` frames (`frames 1..96`), bakes velocity-mapped cyan-blue `FLOAT_COLOR` (`COLOR_0`) attributes, decimates each frame (`4,068–4,528` vertices, `<= 9,000` triangles, smooth-shaded `UINT16` indices), exports static architectural vertex-colored concrete/embankments + 48 fluid frame nodes uncompressed (`10.322 MiB`, `52/52` meshes with `COLOR_0`), and injects a spec-compliant `STEP`-interpolated node scale animation `"Canal_FLIP_Flow"` (`4.0 s` @ `12 fps`, 48 samplers) directly into the binary `.glb`.
+- **WebGL Sorting & Offline Viewer Compatibility**: Water uses `alphaMode="OPAQUE"` paired with `KHR_materials_transmission` (`0.28`), `KHR_materials_ior` (`1.333`), `KHR_materials_clearcoat` (`1.0`), and `doubleSided: true` to eliminate curved translucent depth-sorting artifacts, and avoids Draco compression so standalone [`outputs/canal_120m_white/canal_120m_modelviewer.html`](outputs/canal_120m_white/canal_120m_modelviewer.html) loads cleanly without CDN decoder fetches.
+- **Exact `#FFFFFF` Backgrounds & Audit**: Cycles frames render with `film_transparent = True`, `film_transparent_glass = False`, and studio bounce lighting, then batch-composite RGBA over RGB `(255, 255, 255)` (`corner_min_rgb_across_all = 255`, `min_stddev_rgb = 21.38`; [`outputs/canal_120m_white/export_glb_summary.json`](outputs/canal_120m_white/export_glb_summary.json)). [`scripts/render_canal_modelviewer.js`](scripts/render_canal_modelviewer.js) drives headless Google Chrome `ANGLE/EGL`, asserts fixed-camera GLB fluid progression (`fixed_camera_fluid_motion_diff = 0.911`), captures 48 `#FFFFFF` frames, and encodes palette-optimized GIFs (`< 1.8 MiB`) and MP4s via `ffmpeg` ([`outputs/canal_120m_white/modelviewer_capture_audit.json`](outputs/canal_120m_white/modelviewer_capture_audit.json)).
 
 </details>
 
@@ -165,6 +231,28 @@ python3 scripts/benchmark_colab.py --blender /content/work/blender-5.3.0/blender
 # 6. Multi-Colab-VM distributed render swarm (local orchestrator via colab-cli)
 python3 scripts/colab_swarm_render.py --blend ./work/particles_sanitized.blend \
   --cache-dir ./work/flip_fluid_cache --num-workers 2 --gpu L4,T4 --start-frame 1 --end-frame 25 --samples 64
+
+# 7. Parametric 120 m curved concrete canal design + Blender 5.3 FLIP Fluids scene generation
+/content/work/blender-5.3.0/blender -b --python-exit-code 1 -P scripts/design_curved_canal.py -- \
+  --length 120 --bend-radius 20 --slope 0.0005 --manning-n 0.013 --resolution 340 --frame-end 96 \
+  --blend-out outputs/canal_120m_white/canal_120m_white.blend --cache-dir outputs/canal_120m_white/flip_cache \
+  --json-out outputs/canal_120m/canal_hydraulic_design.json
+
+# 8. Curvilinear CFD hydraulic validation, velocity top-plan & showcase renders (post-bake)
+python3 scripts/analyze_canal_flow.py --blender /content/work/blender-5.3.0/blender \
+  --blend /content/work/canal_120m/canal_120m.blend --cache-dir /content/work/canal_120m/flip_cache \
+  --design-json /content/work/canal_120m/canal_hydraulic_design.json --out-dir outputs/canal_120m
+
+# 9. Pure #FFFFFF Cycles OptiX frames + stills + <model-viewer> STEP-animated GLB export
+/content/work/blender-5.3.0/blender -b /content/work/canal_white/canal_120m_white.blend --python-exit-code 1 \
+  -P scripts/export_canal_white_and_glb.py -- --cache-dir /content/work/canal_white/flip_cache \
+  --design-json outputs/canal_120m/canal_hydraulic_design.json --out-dir outputs/canal_120m_white \
+  --frame-start 1 --frame-end 96 --target-frames 48 --max-tris-per-frame 9000 --glb-fps 12.0
+
+# 10. Capture <model-viewer> animated GLB frames, assemble GIFs/MP4s, or open interactively in Chrome
+node scripts/render_canal_modelviewer.js --out-dir outputs/canal_120m_white
+# Interactive preview after downloading canal_120m_animated.glb from Release v2.1.0 into outputs/canal_120m_white/:
+# python3 -m http.server 8099 --bind 127.0.0.1 -d outputs/canal_120m_white
 ```
 
 ---
@@ -199,29 +287,55 @@ Blender-Colab/
 ├── BlenderColab.py               # Jupytext py:percent source of truth
 ├── BlenderColab.ipynb            # Dual Colab Form + Papermill notebook
 ├── README.md
-├── assets/                       # Verification renders & benchmark chart (< 1.8 MiB)
+├── assets/                       # Verification renders, GIFs & benchmark charts (< 1.8 MiB)
 │   ├── colab_benchmark_chart.png
 │   ├── fluid_render_preview.png
 │   ├── multiview_april_sun.png
 │   ├── view_front.png
 │   ├── view_isometric.png
 │   ├── view_side.png
-│   └── view_top.png
-├── outputs/                      # Verified telemetry & benchmark JSONs
+│   ├── view_top.png
+│   └── canal_120m/
+│       ├── canal_120m_cycles_white.gif
+│       ├── canal_120m_modelviewer_white.gif
+│       ├── canal_flow_progression.png
+│       ├── canal_hydraulics_validation.png
+│       ├── modelviewer_2x2_storyboard_white.png
+│       ├── view_aerial_white.png
+│       ├── view_bend_closeup.png
+│       ├── view_bend_closeup_white.png
+│       ├── view_top_plan_velocity.png
+│       └── view_top_plan_white.png
+├── outputs/                      # Verified telemetry JSONs & standalone HTML viewer
 │   ├── colab_benchmark.json
 │   ├── install_summary.json
 │   ├── interleaved_run.json
 │   ├── particles_inspect.json
-│   └── sunpath_views/sunpath_metadata.json
+│   ├── sunpath_views/sunpath_metadata.json
+│   ├── t4/
+│   │   ├── colab_benchmark.json
+│   │   └── colab_benchmark_chart.png
+│   ├── canal_120m/
+│   │   ├── canal_cfd_validation.json
+│   │   ├── canal_hydraulic_design.json
+│   │   └── interleaved_run.json
+│   └── canal_120m_white/
+│       ├── canal_120m_modelviewer.html
+│       ├── export_glb_summary.json
+│       └── modelviewer_capture_audit.json
 └── scripts/
-    ├── build_flip_fluids.sh
-    ├── install_blender_flip.py
-    ├── inspect_scene.py
-    ├── gpu_setup.py
+    ├── analyze_canal_flow.py
     ├── bake_and_render.py
-    ├── sunpath_multiview.py
     ├── benchmark_colab.py
-    └── colab_swarm_render.py
+    ├── build_flip_fluids.sh
+    ├── colab_swarm_render.py
+    ├── design_curved_canal.py
+    ├── export_canal_white_and_glb.py
+    ├── gpu_setup.py
+    ├── inspect_scene.py
+    ├── install_blender_flip.py
+    ├── render_canal_modelviewer.js
+    └── sunpath_multiview.py
 ```
 
 </details>
@@ -229,7 +343,20 @@ Blender-Colab/
 ---
 
 <a id="notes"></a>
-## Release Downloads (`v2.0.0` &amp; `v1.0.0`)
+## Release Downloads (`v2.1.0`, `v2.0.0` &amp; `v1.0.0`)
+
+### `v2.1.0` — 120 m Curved Canal Animated GLB, Scene &amp; Video Assets
+
+Binary simulation, interactive `<model-viewer>` `.glb`, and rendered MP4 assets for [`outputs/canal_120m_white/canal_120m_modelviewer.html`](outputs/canal_120m_white/canal_120m_modelviewer.html):
+
+| Asset | Description | Size | SHA-256 Prefix | Download |
+|---|---|---:|---|---|
+| `canal_120m_animated.glb` | Uncompressed 48-frame `STEP`-animated glTF 2.0 FLIP canal (`Canal_FLIP_Flow`, `COLOR_0`) | 10.3 MiB (`10,823,024 B`) | `fd090ba7...` | [Download](https://github.com/1kaiser/Blender-Colab/releases/download/v2.1.0/canal_120m_animated.glb) |
+| `canal_120m.blend` | Generated Blender 5.3 + FLIP Fluids v1.8.9 120 m curved canal scene | 1.2 MiB (`1,212,637 B`) | `dd76ba31...` | [Download](https://github.com/1kaiser/Blender-Colab/releases/download/v2.1.0/canal_120m.blend) |
+| `canal_120m_modelviewer_white.mp4` | Pure `#FFFFFF` Google `<model-viewer>` capture (`960x540`, `12 fps`) | 208.0 KiB (`212,996 B`) | `a615d35a...` | [Download](https://github.com/1kaiser/Blender-Colab/releases/download/v2.1.0/canal_120m_modelviewer_white.mp4) |
+| `canal_120m_cycles_white.mp4` | Pure `#FFFFFF` Blender 5.3 Cycles OptiX render (`960x540`, `12 fps`) | 30.5 KiB (`31,240 B`) | `89d72a7c...` | [Download](https://github.com/1kaiser/Blender-Colab/releases/download/v2.1.0/canal_120m_cycles_white.mp4) |
+| `canal_flow_animation.mp4` | Daylight Cycles OptiX canal flow simulation (`145` frames, `res=440`) | 359.9 KiB (`368,546 B`) | `2ab91dab...` | [Download](https://github.com/1kaiser/Blender-Colab/releases/download/v2.1.0/canal_flow_animation.mp4) |
+| `SHA256SUMS.txt` | Full SHA-256 checksums for all `v2.1.0` assets | 457 B | — | [Download](https://github.com/1kaiser/Blender-Colab/releases/download/v2.1.0/SHA256SUMS.txt) |
 
 ### `v2.0.0` — Prebuilt Unwatermarked FLIP Fluids `v1.8.9` (Ubuntu x64 / Colab)
 
@@ -255,6 +382,29 @@ Built cleanly from [`rlguy/Blender-FLIP-Fluids`](https://github.com/rlguy/Blende
 - **Legacy cleanup**: Removed `gshell`, `google-drive-to-sqlite`, `libtcmalloc-minimal4` / `LD_PRELOAD`, and broken `bpy.ops.wm.addon_install` calls; Google Drive mounting (`save_to_drive = False`) is strictly opt-in.
 - **Credits**: Original Colab skeleton adapted from [ynshung/blender-colab](https://github.com/ynshung/blender-colab); fluid solver from [rlguy/Blender-FLIP-Fluids](https://github.com/rlguy/Blender-FLIP-Fluids) (MIT); cloud GPU compute provided by Google Colaboratory.
 
-## Disclaimer & License
+<a id="references"></a>
+## References
+
+### Fluid Simulation &amp; 3D Rendering
+1. Bridson, R. (2015). *Fluid Simulation for Computer Graphics* (2nd ed.). A K Peters / CRC Press.
+2. Zhu, Y., &amp; Bridson, R. (2005). Animating sand as a fluid. *ACM Transactions on Graphics (SIGGRAPH 2005)*, 24(3), 965–972. [https://doi.org/10.1145/1073204.1073298](https://doi.org/10.1145/1073204.1073298)
+3. Guy, R., &amp; Fassbender, D. *FLIP Fluids Addon for Blender (`v1.8.9`)*. MIT License. [https://github.com/rlguy/Blender-FLIP-Fluids](https://github.com/rlguy/Blender-FLIP-Fluids)
+4. Blender Foundation. *Blender 5.3.0 Reference Manual &amp; Cycles OptiX GPU Rendering*. [https://docs.blender.org/manual/en/latest/](https://docs.blender.org/manual/en/latest/)
+
+### Open-Channel Hydraulics &amp; Canal Lining Standards
+5. Manning, R. (1891). On the flow of water in open channels and pipes. *Transactions of the Institution of Civil Engineers of Ireland*, 20, 161–207.
+6. Chow, V. T. (1959). *Open-Channel Hydraulics*. McGraw-Hill.
+7. Modi, P. N., &amp; Seth, S. M. (2017). *Hydraulics and Fluid Mechanics Including Hydraulic Machines* (Ch. 15: Flow in Open Channels). Standard Book House.
+8. Bureau of Indian Standards (2000). *IS 10430:2000 — Criteria for Design of Lined Canals and Guidance for Selection of Type of Lining*.
+9. Bureau of Indian Standards (1993). *IS 3873:1993 — Laying Cement Concrete / Stone Slab Lining on Canals — Code of Practice*.
+10. Bureau of Indian Standards (2002). *IS 7112:2002 — Criteria for Design of Cross-Section for Unlined Canals in Alluvial Soil*.
+
+### Web 3D Delivery, Notebook Tooling &amp; Prior Work
+11. Khronos Group (2022). *glTF 2.0 Specification (ISO/IEC 12113:2022)* — `STEP` animation interpolation, `COLOR_0`, `KHR_materials_transmission`, `KHR_materials_clearcoat`, and `KHR_materials_ior`. [https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html)
+12. Google LLC. *`<model-viewer>` Web Component for Interactive 3D &amp; AR*. [https://modelviewer.dev/](https://modelviewer.dev/) · [https://github.com/google/model-viewer](https://github.com/google/model-viewer)
+13. Wouts, M. *Jupytext* ([https://github.com/mwouts/jupytext](https://github.com/mwouts/jupytext)) &amp; nteract *Papermill* ([https://github.com/nteract/papermill](https://github.com/nteract/papermill)).
+14. Shung, Y.-N. *Original Blender-Colab Skeleton*. [https://github.com/ynshung/blender-colab](https://github.com/ynshung/blender-colab)
+
+## Disclaimer &amp; License
 
 Google Colab sessions have dynamic GPU availability, idle timeouts, and session duration limits (up to 12 hours on free tier / longer on Colab Pro). Licensed under the [MIT License](LICENSE).

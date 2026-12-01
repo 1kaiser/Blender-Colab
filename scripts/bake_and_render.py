@@ -606,9 +606,11 @@ def _blender_internal_bake(args: argparse.Namespace) -> int:
     )
 
     if args.reset_bake:
-        bakefiles_dir = Path(dprops.cache.cache_directory) / "bakefiles"
-        if bakefiles_dir.is_dir():
-            shutil.rmtree(bakefiles_dir, ignore_errors=True)
+        cache_root = Path(dprops.cache.cache_directory)
+        for sub in ("bakefiles", "autosave", "savestates", "temp"):
+            sub_dir = cache_root / sub
+            if sub_dir.is_dir():
+                shutil.rmtree(sub_dir, ignore_errors=True)
         try:
             bpy.ops.flip_fluid_operators.reset_bake()
         except Exception:
@@ -1096,9 +1098,11 @@ def run_interleaved_host(
 ) -> dict[str, Any]:
     cache_dir = Path(args.cache_dir).resolve()
     cache_dir.mkdir(parents=True, exist_ok=True)
-    bakefiles_dir = cache_dir / "bakefiles"
-    if args.reset_bake and bakefiles_dir.is_dir():
-        shutil.rmtree(bakefiles_dir, ignore_errors=True)
+    if args.reset_bake:
+        for sub in ("bakefiles", "autosave", "savestates", "temp"):
+            sub_dir = cache_dir / sub
+            if sub_dir.is_dir():
+                shutil.rmtree(sub_dir, ignore_errors=True)
 
     sentinel_fd, sentinel_tmp = tempfile.mkstemp(prefix="flip_bake_sentinel_", suffix=".json")
     os.close(sentinel_fd)

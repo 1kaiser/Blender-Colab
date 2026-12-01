@@ -1,0 +1,122 @@
+{
+  "alignment": {
+    "total_length_m": 120.0,
+    "bend_radius_m": 20.0,
+    "bend_angle_deg": 90.0,
+    "bend_arc_length_m": 31.415927,
+    "upstream_straight_m": 44.292037,
+    "downstream_straight_m": 44.292037,
+    "bend_start_s_m": 44.292037,
+    "bend_apex_s_m": 60.0,
+    "bend_end_s_m": 75.707963,
+    "bed_slope": 0.0005,
+    "bed_slope_ratio": "1:2000",
+    "total_elevation_drop_m": 0.06,
+    "bed_start_elev_m": 1.26,
+    "bed_mid_elev_m": 1.23,
+    "bed_end_elev_m": 1.2
+  },
+  "section": {
+    "shape": "Trapezoidal",
+    "lining_material": "M15 Cement Concrete",
+    "manning_n": 0.013,
+    "bottom_width_m": 3.0,
+    "side_slope_h_to_1v": 1.5,
+    "normal_depth_m": 1.8,
+    "freeboard_m": 0.8,
+    "total_inner_depth_m": 2.6,
+    "water_top_width_m": 8.4,
+    "crest_inner_width_m": 10.8,
+    "lining_thickness_m": 0.1,
+    "berm_width_m": 1.5,
+    "inner_berm_curve_radius_m": 13.1
+  },
+  "hydraulics": {
+    "wetted_area_m2": 10.26,
+    "wetted_perimeter_m": 9.489992,
+    "hydraulic_radius_m": 1.081139,
+    "hydraulic_depth_m": 1.221429,
+    "manning_velocity_m_s": 1.81188,
+    "design_discharge_m3_s": 18.589884,
+    "chezy_c": 77.929801,
+    "darcy_weisbach_f": 0.012923,
+    "froude_number": 0.523433,
+    "flow_regime": "Subcritical",
+    "critical_depth_m": 1.267329,
+    "specific_energy_m": 1.967325,
+    "boundary_shear_stress_pa": 5.302986,
+    "reynolds_number": 7804356.4,
+    "bend_superelevation_total_m": 0.140553,
+    "bend_outer_rise_m": 0.070276,
+    "freeboard_to_superelevation_ratio": 11.384,
+    "mean_transit_time_s": 66.2296
+  },
+  "boq_120m_reach": {
+    "concrete_lining_perimeter_m": 12.3744,
+    "concrete_cross_section_area_m2": 1.5374,
+    "concrete_volume_m3": 184.493
+  },
+  "compliance_checks": {
+    "velocity_non_silting_ge_0_60": true,
+    "velocity_non_scouring_concrete_le_2_00": true,
+    "subcritical_froude_lt_0_80": true,
+    "normal_depth_gt_critical_depth": true,
+    "inner_curve_positive_clearance": true,
+    "freeboard_covers_superelevation": true
+  },
+  "all_checks_passed": true,
+  "blender_scene": {
+    "blend_path": "/content/work/canal_120m/canal_120m.blend",
+    "cache_directory": "/content/work/canal_120m/flip_cache",
+    "domain_bounds": {
+      "min": [
+        -53.1651,
+        -24.8808,
+        -0.3008
+      ],
+      "max": [
+        53.1651,
+        28.9611,
+        5.2506
+      ],
+      "size_m": [
+        106.3301,
+        53.8419,
+        5.5514
+      ],
+      "center_m": [
+        0.0,
+        2.0402,
+        2.4749
+      ]
+    },
+    "simulation_grid": {
+      "resolution": 440,
+      "dx_m": 0.24166,
+      "approx_grid_cells": [
+        440,
+        223,
+        23
+      ],
+      "approx_total_voxels": 2256760,
+      "voxels_per_normal_depth": 7.45,
+      "frame_start": 1,
+      "frame_end": 150,
+      "fps_physics": 2.0,
+      "physical_duration_s": 75.0,
+      "obstacle_friction": 0.12,
+      "inflow_velocity_m_s": [
+        1.281193,
+        1.281193,
+        -0.000906
+      ],
+      "whitewater_enabled": true
+    },
+    "visual_objects": [
+      "Canal_Concrete_Visual",
+      "Canal_Headwall_Visual",
+      "Canal_Embankment_Left",
+      "Canal_Embankment_Right"
+    ]
+  }
+}

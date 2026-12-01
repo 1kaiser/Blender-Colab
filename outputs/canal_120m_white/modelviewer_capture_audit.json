@@ -1,0 +1,67 @@
+{
+  "engine": "Pure Node.js + Google <model-viewer> + Playwright Chrome",
+  "glb_path": "outputs/canal_120m_white/canal_120m_animated.glb",
+  "viewer_html": "outputs/canal_120m_white/canal_120m_modelviewer.html",
+  "webgl_renderer": "WebKit WebGL",
+  "animation": {
+    "available": [
+      "Canal_FLIP_Flow"
+    ],
+    "active": "Canal_FLIP_Flow",
+    "duration_s": 4,
+    "captured_frames": 48
+  },
+  "pixel_audit": {
+    "frame_first": {
+      "mean_rgb": 251.06,
+      "stddev_rgb": 16.98,
+      "top_corner_min_rgb": 255,
+      "top_corner_mean_rgb": 255
+    },
+    "frame_mid": {
+      "mean_rgb": 250.29,
+      "stddev_rgb": 19.71,
+      "top_corner_min_rgb": 255,
+      "top_corner_mean_rgb": 255
+    },
+    "frame_last": {
+      "mean_rgb": 250.37,
+      "stddev_rgb": 20.03,
+      "top_corner_min_rgb": 255,
+      "top_corner_mean_rgb": 255
+    },
+    "motion_diff_first_vs_mid": 3.651,
+    "motion_diff_mid_vs_last": 3.669,
+    "fixed_camera_fluid_motion_diff": 0.911
+  },
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "page_errors": [],
+  "outputs": {
+    "storyboard_png": {
+      "path": "outputs/canal_120m_white/modelviewer_2x2_storyboard_white.png",
+      "bytes": 292842
+    },
+    "modelviewer_mp4": {
+      "path": "outputs/canal_120m_white/canal_120m_modelviewer_white.mp4",
+      "bytes": 212996
+    },
+    "modelviewer_gif": {
+      "path": "outputs/canal_120m_white/canal_120m_modelviewer_white.gif",
+      "bytes": 1422115,
+      "width": 760
+    },
+    "cycles_media": {
+      "mp4": {
+        "path": "outputs/canal_120m_white/canal_120m_cycles_white.mp4",
+        "bytes": 31240
+      },
+      "gif": {
+        "path": "outputs/canal_120m_white/canal_120m_cycles_white.gif",
+        "bytes": 1379124,
+        "width": 960
+      }
+    }
+  }
+}
